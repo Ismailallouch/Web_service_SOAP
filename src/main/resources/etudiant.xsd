@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://example.com/etudiant"
+           xmlns:tns="http://example.com/etudiant"
+           elementFormDefault="qualified">
+
+    <xs:element name="etudiant">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id"    type="xs:long"/>
+                <xs:element name="nom"   type="xs:string"/>
+                <xs:element name="email" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ajouterEtudiantRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="nom"   type="xs:string"/>
+                <xs:element name="email" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ajouterEtudiantResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="etudiant" type="tns:EtudiantType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getEtudiantRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getEtudiantResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="etudiant" type="tns:EtudiantType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getAllEtudiantsRequest">
+        <xs:complexType>
+            <xs:sequence/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getAllEtudiantsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="etudiant" type="tns:EtudiantType"
+                            minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="EtudiantType">
+        <xs:sequence>
+            <xs:element name="id"    type="xs:long"/>
+            <xs:element name="nom"   type="xs:string"/>
+            <xs:element name="email" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>
